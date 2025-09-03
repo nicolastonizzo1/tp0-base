@@ -3,22 +3,8 @@
 # Script para generar un archivo de Docker Compose con una cantidad configurable de clientes
 # Uso: ./generar-compose.sh <archivo_salida> <cantidad_clientes>
 
-# Verificar que se proporcionen los parámetros necesarios
-if [ $# -ne 2 ]; then
-    echo "Error: Se requieren exactamente 2 parámetros"
-    echo "Uso: $0 <archivo_salida> <cantidad_clientes>"
-    echo "Ejemplo: $0 docker-compose-dev.yaml 5"
-    exit 1
-fi
-
 ARCHIVO_SALIDA="$1"
 CANTIDAD_CLIENTES="$2"
-
-# Verificar que la cantidad de clientes sea un número válido
-if ! [[ "$CANTIDAD_CLIENTES" =~ ^[0-9]+$ ]] || [ "$CANTIDAD_CLIENTES" -lt 1 ]; then
-    echo "Error: La cantidad de clientes debe ser un número entero positivo"
-    exit 1
-fi
 
 echo "Nombre del archivo de salida: $1"
 echo "Cantidad de clientes: $2"
@@ -39,7 +25,6 @@ services:
 
 EOF
 
-# Agregar los clientes dinámicamente
 for i in $(seq 1 $CANTIDAD_CLIENTES); do
     cat >> "$ARCHIVO_SALIDA" << EOF
   client$i:
@@ -57,7 +42,6 @@ for i in $(seq 1 $CANTIDAD_CLIENTES); do
 EOF
 done
 
-# Agregar la configuración de red
 cat >> "$ARCHIVO_SALIDA" << EOF
 networks:
   testing_net:
